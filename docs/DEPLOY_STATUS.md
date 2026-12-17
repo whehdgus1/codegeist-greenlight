@@ -19,8 +19,11 @@ No tokens or passwords belong in this file.
 
 | Environment | Site | Installation id |
 | --- | --- | --- |
-| development | one-atlas-r1j1o.atlassian.net (Jira) | 8e1bea03-8b01-4ab9-9142-56f8b5f3425e |
 | production | one-atlas-r1j1o.atlassian.net (Jira) | 9989968c-7cca-45c4-a814-0abe629531fa |
+
+The development copy was uninstalled after it was confirmed, so the site shows
+one Greenlight. Put it back for tunnel work with
+`forge install -e development -p Jira -s one-atlas-r1j1o.atlassian.net`.
 
 `one-atlas-r1j1o.atlassian.net` is the free Forge demo site provisioned with
 `forge site provision` for this account. It comes with 25 sample projects; the
