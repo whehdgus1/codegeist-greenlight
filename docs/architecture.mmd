@@ -1,0 +1,24 @@
+```mermaid
+flowchart LR
+  subgraph Jira["Jira Cloud"]
+    V["versions (fixVersion)"]
+    I["issues · status · priority · owner"]
+    C["comment threads (ADF)"]
+    L["issue links"]
+  end
+
+  Jira -- "REST v3 · api.asUser()" --> Client["src/jira/client.js<br/>search/jql → /search fallback"]
+  Client --> Norm["src/core/normalize.js<br/>ADF → text, issue → shape"]
+  Norm --> Engine["src/core/readiness.js<br/>6 gates · weights · receipts"]
+  Engine --> Brief["brief<br/>score · verdict · gaps"]
+  Brief --> Render["src/core/render.js + notes.js"]
+
+  Render --> Panel["jira:issuePanel"]
+  Render --> Page["jira:projectPage"]
+  Render --> MCP["rovo:mcp · 4 tools"]
+  Render --> Agent["rovo:agent · Greenlight Steward"]
+
+  Panel -- "postBrief" --> Comment["one Jira comment"]
+  Page -- "postBrief" --> Comment
+  Comment -.-> Jira
+```

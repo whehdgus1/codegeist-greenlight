@@ -1,0 +1,172 @@
+modules:
+  jira:issuePanel:
+    - key: greenlight-issue-panel
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: Greenlight
+      icon: resource:icon-resource;greenlight.svg
+      description: What this issue contributes to the next ship decision.
+
+  jira:projectPage:
+    - key: greenlight-project-page
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: Greenlight
+      icon: resource:icon-resource;greenlight.svg
+
+  # The same four answers, exposed as MCP tools so any MCP-capable agent can ask
+  # "can we ship this version?" and get receipts back.
+  rovo:mcp:
+    - key: greenlight-mcp
+      name: Greenlight Readiness
+      tools:
+        - ship-readiness
+        - release-blockers
+        - unanswered-questions
+        - release-notes-draft
+
+  rovo:agent:
+    - key: greenlight-steward
+      name: Greenlight Steward
+      description: Release readiness for a Jira version, with the evidence behind every gate.
+      prompt: resource:agent-resource;steward.md
+      conversationStarters:
+        - Can we ship the next version of PAY?
+        - What is blocking our release?
+        - Which questions are still unanswered before we ship?
+        - Draft the release notes for the next version
+      actions:
+        - ship-readiness
+        - release-blockers
+        - unanswered-questions
+        - release-notes-draft
+
+  action:
+    - key: ship-readiness
+      name: Ship readiness
+      function: shipReadiness
+      actionVerb: GET
+      description: >
+        Score a Jira version's release readiness 0-100 with six gates (blockers, unanswered
+        questions, ownership, work in flight, late scope, freshness), the verdict and the
+        evidence per gate. Use this first for any "can we ship" question.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: true
+          description: Jira project key, for example PAY.
+        versionName:
+          title: Version name
+          type: string
+          required: false
+          description: Name of the Jira version, for example 2.4.0. Defaults to the next unreleased version.
+    - key: release-blockers
+      name: Release blockers
+      function: releaseBlockers
+      actionVerb: GET
+      description: >
+        List the gaps between a Jira version and a clean ship, with the issue key, the reason
+        and the owner for each one. Filter with severity: fail, warn or all.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: true
+          description: Jira project key, for example PAY.
+        versionName:
+          title: Version name
+          type: string
+          required: false
+          description: Name of the Jira version. Defaults to the next unreleased version.
+        severity:
+          title: Severity
+          type: string
+          required: false
+          description: One of all, fail or warn. Defaults to all.
+    - key: unanswered-questions
+      name: Unanswered questions
+      function: unansweredQuestions
+      actionVerb: GET
+      description: >
+        Find questions in issue comments that nobody answered: who asked, how long ago,
+        which issue and who owns it. The context that blocks release decisions but never
+        appears on a board.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: true
+          description: Jira project key, for example PAY.
+        versionName:
+          title: Version name
+          type: string
+          required: false
+          description: Name of the Jira version. Defaults to the next unreleased version.
+        minAgeDays:
+          title: Minimum age in days
+          type: number
+          required: false
+          description: Only return questions at least this many days old. Defaults to 0.
+    - key: release-notes-draft
+      name: Release notes draft
+      function: draftNotes
+      actionVerb: GET
+      description: >
+        Draft release notes from the issues actually resolved in a Jira version, grouped into
+        New, Fixed and Improved, with the version's known issues underneath.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: true
+          description: Jira project key, for example PAY.
+        versionName:
+          title: Version name
+          type: string
+          required: false
+          description: Name of the Jira version. Defaults to the next unreleased version.
+
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: shipReadiness
+      handler: index.shipReadiness
+    - key: releaseBlockers
+      handler: index.releaseBlockers
+    - key: unansweredQuestions
+      handler: index.unansweredQuestions
+    - key: draftNotes
+      handler: index.draftNotes
+
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+  - key: agent-resource
+    path: resources/agent
+  - key: icon-resource
+    path: resources/icons
+
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+
+app:
+  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  runtime:
+    name: nodejs22.x
+    memoryMB: 256
+    architecture: arm64
+  rovo:
+    tag: greenlit
+    description: Release readiness for a Jira version, with evidence behind every gate.
+    keywords:
+      - release
+      - readiness
+      - blockers
+      - ship

@@ -1,0 +1,10 @@
+node_modules/
+.env
+.env.*
+*.log
+.nyc_output/
+coverage/
+.DS_Store
+.vscode/
+.idea/
+docs/*.tmp

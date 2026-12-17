@@ -1,0 +1,35 @@
+{
+  "name": "greenlight",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Greenlight — release readiness with receipts. A Forge app for Jira that names what stands between a version and a clean ship, and exposes the same answers as MCP tools and a Rovo agent.",
+  "license": "MIT",
+  "type": "module",
+  "main": "src/index.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --experimental-test-module-mocks --test test/*.test.mjs",
+    "test:unit": "node --test test/text.test.mjs test/normalize.test.mjs test/readiness.test.mjs test/render.test.mjs test/manifest.test.mjs",
+    "typecheck": "tsc -p tsconfig.frontend.json",
+    "simulate": "node tools/simulate.mjs",
+    "simulate:docs": "node tools/simulate.mjs --write",
+    "diagram": "python3 tools/architecture.py",
+    "lint:manifest": "node tools/validate-manifest.mjs"
+  },
+  "dependencies": {
+    "@forge/api": "^7.0.0",
+    "@forge/bridge": "^7.5.1",
+    "@forge/react": "^12.6.2",
+    "@forge/resolver": "^1.8.0",
+    "react": "^18.3.1"
+  },
+  "devDependencies": {
+    "@forge/manifest": "^13.11.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "^18.3.0",
+    "typescript": "^5.6.0",
+    "yaml": "^2.5.0"
+  }
+}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="Greenlight">
+  <rect x="4" y="4" width="40" height="40" rx="10" fill="#0b3d2e"/>
+  <circle cx="24" cy="15.5" r="4" fill="#ff8b73"/>
+  <circle cx="24" cy="24" r="4" fill="#ffc400"/>
+  <circle cx="24" cy="32.5" r="4" fill="#4bce97"/>
+</svg>
