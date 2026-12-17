@@ -32,7 +32,8 @@ modules:
   rovo:agent:
     - key: greenlight-steward
       name: Greenlight Steward
-      description: Release readiness for a Jira version, with the evidence behind every gate.
+      description: Release readiness for a Jira version, with the evidence behind
+        every gate.
       prompt: resource:agent-resource;steward.md
       conversationStarters:
         - Can we ship the next version of PAY?
@@ -51,9 +52,10 @@ modules:
       function: shipReadiness
       actionVerb: GET
       description: >
-        Score a Jira version's release readiness 0-100 with six gates (blockers, unanswered
-        questions, ownership, work in flight, late scope, freshness), the verdict and the
-        evidence per gate. Use this first for any "can we ship" question.
+        Score a Jira version's release readiness 0-100 with six gates (blockers,
+        unanswered questions, ownership, work in flight, late scope, freshness),
+        the verdict and the evidence per gate. Use this first for any "can we
+        ship" question.
       inputs:
         projectKey:
           title: Project key
@@ -64,14 +66,16 @@ modules:
           title: Version name
           type: string
           required: false
-          description: Name of the Jira version, for example 2.4.0. Defaults to the next unreleased version.
+          description: Name of the Jira version, for example 2.4.0. Defaults to the next
+            unreleased version.
     - key: release-blockers
       name: Release blockers
       function: releaseBlockers
       actionVerb: GET
       description: >
-        List the gaps between a Jira version and a clean ship, with the issue key, the reason
-        and the owner for each one. Filter with severity: fail, warn or all.
+        List the gaps between a Jira version and a clean ship, with the issue
+        key, the reason and the owner for each one. Filter with severity: fail,
+        warn or all.
       inputs:
         projectKey:
           title: Project key
@@ -93,9 +97,9 @@ modules:
       function: unansweredQuestions
       actionVerb: GET
       description: >
-        Find questions in issue comments that nobody answered: who asked, how long ago,
-        which issue and who owns it. The context that blocks release decisions but never
-        appears on a board.
+        Find questions in issue comments that nobody answered: who asked, how
+        long ago, which issue and who owns it. The context that blocks release
+        decisions but never appears on a board.
       inputs:
         projectKey:
           title: Project key
@@ -117,8 +121,9 @@ modules:
       function: draftNotes
       actionVerb: GET
       description: >
-        Draft release notes from the issues actually resolved in a Jira version, grouped into
-        New, Fixed and Improved, with the version's known issues underneath.
+        Draft release notes from the issues actually resolved in a Jira version,
+        grouped into New, Fixed and Improved, with the version's known issues
+        underneath.
       inputs:
         projectKey:
           title: Project key
@@ -157,7 +162,7 @@ permissions:
     - write:jira-work
 
 app:
-  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  id: ari:cloud:ecosystem::app/67343c47-7904-4672-8f0c-3a5e7c758c54
   runtime:
     name: nodejs22.x
     memoryMB: 256
