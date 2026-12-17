@@ -167,3 +167,14 @@ test('issueImpact names only the gates that mention the issue', () => {
   assert.ok(impacts.every((impact) => impact.reasons.every((reason) => reason.issueKey === 'PAY-812')));
   assert.deepEqual(issueImpact(brief, 'PAY-9999'), []);
 });
+
+test('an issue that blocks another one is not waiting on it', () => {
+  const issues = [
+    base({
+      key: 'PAY-10',
+      priority: 'Low',
+      links: [{ relation: 'blocks', direction: 'outward', otherKey: 'PAY-11', otherStatusCategory: 'indeterminate' }],
+    }),
+  ];
+  assert.equal(findBlockers(issues).length, 0);
+});

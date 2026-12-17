@@ -74,3 +74,20 @@ test('normalizeVersion marks released versions', () => {
   assert.equal(version.released, true);
   assert.equal(normalizeVersion({}).released, false);
 });
+
+test('normalizeIssue reads the relation from the side the issue is on', () => {
+  const raw = {
+    key: 'PAY-20',
+    fields: {
+      issuelinks: [
+        {
+          type: { inward: 'is blocked by', outward: 'blocks' },
+          outwardIssue: { key: 'PAY-21', fields: { summary: 'waits', status: { statusCategory: { key: 'new' } } } },
+        },
+      ],
+    },
+  };
+  const issue = normalizeIssue(raw);
+  assert.equal(issue.links[0].relation, 'blocks');
+  assert.equal(issue.links[0].direction, 'outward');
+});

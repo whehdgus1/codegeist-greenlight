@@ -34,7 +34,7 @@ export const DEFAULT_CONFIG = Object.freeze({
   /** Priority names treated as release blockers while unfinished. */
   blockerPriorities: Object.freeze(['Highest', 'High', 'Blocker', 'Critical', 'P0', 'P1']),
   /** Link type words that mean "this work waits on other work". */
-  blockedLinkWords: Object.freeze(['block']),
+  blockedLinkWords: Object.freeze(['blocked']),
 });
 
 /** Merge a partial override (e.g. from a config screen) over the defaults. */

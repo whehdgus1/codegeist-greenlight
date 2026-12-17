@@ -60,8 +60,12 @@ function normalizeLinks(links) {
     .map((link) => {
       const other = link.inwardIssue || link.outwardIssue;
       if (!other) return null;
+      // Read the relation from the side this issue is on: an issue that "blocks"
+      // another one is not waiting on it, so the inward wording must not leak
+      // across and turn a dependency into a circular one.
+      const relation = link.inwardIssue ? link.type?.inward : link.type?.outward;
       return {
-        relation: link.type?.inward || link.type?.outward || link.type?.name || '',
+        relation: relation || link.type?.name || '',
         direction: link.inwardIssue ? 'inward' : 'outward',
         otherKey: other.key,
         otherSummary: tidy(other.fields?.summary || ''),
