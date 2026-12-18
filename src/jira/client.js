@@ -9,7 +9,7 @@
  * (for example an automation-triggered agent), it falls back to `asApp` rather
  * than failing silently — an empty brief must never look like a healthy release.
  */
-import api from '@forge/api';
+import api, { route } from '@forge/api';
 import { normalizeIssue, normalizeVersion } from '../core/normalize.js';
 
 const FIELDS = [
@@ -60,7 +60,7 @@ async function request(path, { method = 'GET', body, asApp = false } = {}) {
   const data = await parse(response);
   if (!response.ok) {
     const detail = data?.errorMessages?.join('; ') || data?.message || response.statusText || 'request failed';
-    throw new JiraError(`${response.status} ${detail}`, response.status, path);
+    throw new JiraError(`${response.status} ${detail}`, response.status, path?.value ?? String(path));
   }
   return data;
 }
@@ -77,20 +77,19 @@ async function requestWithIdentity(path, options = {}) {
 }
 
 export async function listVersions(projectKey) {
-  const data = await requestWithIdentity(`/rest/api/3/project/${encodeURIComponent(projectKey)}/versions`);
+  const data = await requestWithIdentity(route`/rest/api/3/project/${projectKey}/versions`);
   return (Array.isArray(data) ? data : []).map(normalizeVersion).filter((version) => !version.archived);
 }
 
 async function searchRaw(jql, { maxResults = 100, fields = FIELDS } = {}) {
   try {
-    return await requestWithIdentity('/rest/api/3/search/jql', {
+    return await requestWithIdentity(route`/rest/api/3/search/jql`, {
       method: 'POST',
       body: { jql, maxResults, fields: fields.split(',') },
     });
   } catch (error) {
     if (!(error instanceof JiraError) || ![400, 404, 405, 410].includes(error.status)) throw error;
-    const query = `/rest/api/3/search?jql=${encodeURIComponent(jql)}&maxResults=${maxResults}&fields=${encodeURIComponent(fields)}`;
-    return requestWithIdentity(query);
+    return requestWithIdentity(route`/rest/api/3/search?jql=${jql}&maxResults=${maxResults}&fields=${fields}`);
   }
 }
 
@@ -100,18 +99,18 @@ export async function searchIssues(jql, { maxResults = 100 } = {}) {
 }
 
 export async function getIssue(issueKey) {
-  const data = await requestWithIdentity(`/rest/api/3/issue/${encodeURIComponent(issueKey)}?fields=${encodeURIComponent(FIELDS)}`);
+  const data = await requestWithIdentity(route`/rest/api/3/issue/${issueKey}?fields=${FIELDS}`);
   return normalizeIssue(data);
 }
 
 export async function getProject(projectKey) {
-  const data = await requestWithIdentity(`/rest/api/3/project/${encodeURIComponent(projectKey)}`);
+  const data = await requestWithIdentity(route`/rest/api/3/project/${projectKey}`);
   return { key: data.key || projectKey, name: data.name || projectKey };
 }
 
 /** The only write path in the app: post a rendered brief as a Jira comment. */
 export async function postComment(issueKey, adfBody) {
-  const data = await requestWithIdentity(`/rest/api/3/issue/${encodeURIComponent(issueKey)}/comment`, {
+  const data = await requestWithIdentity(route`/rest/api/3/issue/${issueKey}/comment`, {
     method: 'POST',
     body: { body: adfBody },
   });

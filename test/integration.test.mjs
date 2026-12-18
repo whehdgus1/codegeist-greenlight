@@ -45,7 +45,8 @@ function respond(payload, status = 200) {
   };
 }
 
-function handle(path, init = {}) {
+function handle(routeOrPath, init = {}) {
+  const path = routeOrPath?.value ?? String(routeOrPath);
   const method = init.method || 'GET';
   requests.push(`${method} ${path}`);
 
@@ -80,7 +81,17 @@ const fakeApi = {
   asApp: () => ({ requestJira: handle }),
 };
 
-mock.module('@forge/api', { defaultExport: fakeApi });
+const fakeRoute = (strings, ...values) => ({
+  value: strings.reduce(
+    (acc, str, idx) => acc + str + (idx < values.length ? encodeURIComponent(String(values[idx])) : ''),
+    '',
+  ),
+});
+
+mock.module('@forge/api', {
+  defaultExport: fakeApi,
+  namedExports: { route: fakeRoute },
+});
 
 const { shipReadiness, releaseBlockers, unansweredQuestions, draftNotes } = await import('../src/actions/index.js');
 const { handler } = await import('../src/resolvers/index.js');
