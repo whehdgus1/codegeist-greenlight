@@ -6,7 +6,7 @@ Greenlight answers one question about a Jira version — *can we ship this?* —
 
 Built for **Codegeist 2026** (Atlassian Forge).
 
-> **Judges:** install Greenlight on a Jira Cloud site with the distribution link in [`docs/INSTALL_LINK.txt`](docs/INSTALL_LINK.txt), then follow the [testing instructions for judges](docs/SUBMISSION.md#testing-instructions-for-judges).
+> **Judges:** install Greenlight on a Jira Cloud site with the distribution link in [`docs/INSTALL_LINK.txt`](docs/INSTALL_LINK.txt), then follow the testing instructions in [`docs/SUBMISSION.md`](docs/SUBMISSION.md).
 
 ```
 PAY 2.4.0 — HOLD (33/100)
