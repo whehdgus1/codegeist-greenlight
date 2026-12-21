@@ -1,4 +1,4 @@
-# Deployment status (2026-12-18)
+# Deployment status (2026-12-21)
 
 What is live right now, where to look, and what has not been done yet.
 No tokens or passwords belong in this file.
@@ -44,12 +44,17 @@ deleted without touching the app:
   against the release once they are two days old (`questionMaxAgeDays`), so
   from 2026-12-20 the questions gate moves from pass to warn.
 
-Running the app's own scoring engine against this live data gives:
+Running the app's own scoring engine against this live data (live capture
+2026-12-21) gives:
 
 ```
-MOBL 2.4.0 — HOLD (38/100)
-4 blockers · 0 unanswered questions · 2 unowned · 3 of 7 open in flight
+MOBL 2.4.0 — HOLD (28/100)
+4 blockers · 2 unanswered questions · 2 unowned · 3 of 7 open in flight
 ```
+
+It read 38/100 on 2026-12-18, before the two questions on MOBL-61/62 crossed
+the 2-day `questionMaxAgeDays` threshold; they now count and the Unanswered
+questions gate reads WARN.
 
 ## What is still missing
 
@@ -64,5 +69,6 @@ MOBL 2.4.0 — HOLD (38/100)
    enable the app under *Connected apps* before the MCP endpoint
    `https://mcp.atlassian.com/forge/67343c47-7904-4672-8f0c-3a5e7c758c54`
    answers, and Rovo has to be available on the site for the Steward agent.
-4. **Demo video** (under 5 minutes, public on YouTube) and the **Devpost
-   submission**.
+4. **Devpost submission** — the demo video is public on YouTube
+   (https://youtu.be/sjdIiCc7wiU, 2:19); submitting needs the user's Devpost
+   account.

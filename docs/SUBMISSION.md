@@ -1,6 +1,6 @@
 # Codegeist 2026 submission copy
 
-Paste-ready text for the Devpost form. The app is deployed, the repository is public and the install link is set; only the **Video** field, still marked **〔fill〕**, waits on the public YouTube upload.
+Paste-ready text for the Devpost form. The app is deployed, the repository is public, the install link is set, and the demo video is public on YouTube; only the Devpost entry itself remains.
 
 ---
 
@@ -20,7 +20,7 @@ Release readiness for Jira: a score for every version, and the issue or comment 
 **App install link (judges):** [`docs/INSTALL_LINK.txt`](INSTALL_LINK.txt) — paste the full URL stored in that file (Atlassian distribution link: product Jira, sharing with anyone).
 **MCP endpoint:** `https://mcp.atlassian.com/forge/67343c47-7904-4672-8f0c-3a5e7c758c54`
 **Code repository:** https://github.com/whehdgus1/codegeist-greenlight
-**Video:** 〔fill〕 — public YouTube URL
+**Video:** https://youtu.be/sjdIiCc7wiU
 
 ---
 
@@ -94,7 +94,7 @@ Per-version trend (is this release getting better or worse?), a config screen fo
 | Deployed app + judges' install link | done: app `67343c47-7904-4672-8f0c-3a5e7c758c54` deployed 2.1.0 to production, installed on the Forge demo site `one-atlas-r1j1o.atlassian.net`; distribution link (Jira, anyone with link) in `docs/INSTALL_LINK.txt` |
 | MCP endpoint verified live | **not done** — the endpoint is `https://mcp.atlassian.com/forge/67343c47-7904-4672-8f0c-3a5e7c758c54`; a site admin must enable the tools under *Connected apps* first |
 | Rovo agent visible in chat | **not done** — depends on a site with Rovo enabled |
-| Demo video on YouTube | **not done** — needs a screen recording (see `docs/DEMO_SCRIPT.md`) |
+| Demo video on YouTube | done — public: https://youtu.be/sjdIiCc7wiU (2:19; verified public 2026-12-21, lists on the channel's Videos tab and oEmbed returns 200) |
 | Public repository | done — https://github.com/whehdgus1/codegeist-greenlight (MIT, no secrets) |
 | Devpost entry | **not done** — needs the user's Devpost account |
 
@@ -105,7 +105,7 @@ Per-version trend (is this release getting better or worse?), a config screen fo
 3. ~~`forge register` → commits the real `app.id` into `manifest.yml`.~~ done — `ari:cloud:ecosystem::app/67343c47-7904-4672-8f0c-3a5e7c758c54`.
 4. ~~`forge deploy` → `forge install --product Jira --site <site>`.~~ done — 2.1.0 on production, installed on the demo site.
 5. Recreate the demo project from `fixtures/demo.mjs` (project `PAY`, versions `2.4.0`/`2.5.0`, twelve issues). — the live demo data is on `MOBL 2.4.0` (see `docs/DEPLOY_STATUS.md`).
-6. Record the video with `docs/DEMO_SCRIPT.md`; upload public to YouTube. — **next**
+6. ~~Record the video with `docs/DEMO_SCRIPT.md`; upload public to YouTube.~~ done — https://youtu.be/sjdIiCc7wiU (public, 2:19).
 7. ~~Push the repo to a public GitHub repository (MIT licence, no secrets in it).~~ done — https://github.com/whehdgus1/codegeist-greenlight
 8. ~~`forge deploy` → Distribution → **Start sharing** → copy the install link.~~ done — saved in `docs/INSTALL_LINK.txt`.
-9. Fill the Video 〔fill〕 field above, then submit on Devpost before **2026-12-22, 12:00 PST (2026-12-23 05:00 KST)**. — **next**
+9. ~~Fill the Video field above.~~ done — https://youtu.be/sjdIiCc7wiU. Then submit on Devpost before **2026-12-22, 12:00 PST (2026-12-23 05:00 KST)**. — **next** (needs the user's Devpost account)
