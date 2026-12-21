@@ -77,7 +77,7 @@ Sharing produces a link a judge can use to install the app on their own site. Th
 ```bash
 forge tunnel          # live UI against your site (needs the app installed)
 npm run simulate      # no account needed: the rules, on the demo dataset
-npm test              # no account needed: 50 tests
+npm test              # no account needed: 52 tests
 ```
 
 ## Troubleshooting

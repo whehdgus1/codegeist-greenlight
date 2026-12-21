@@ -6,6 +6,8 @@ Greenlight answers one question about a Jira version — *can we ship this?* —
 
 Built for **Codegeist 2026** (Atlassian Forge).
 
+> **Judges:** install Greenlight on a Jira Cloud site with the distribution link in [`docs/INSTALL_LINK.txt`](docs/INSTALL_LINK.txt), then follow the [testing instructions for judges](docs/SUBMISSION.md#testing-instructions-for-judges).
+
 ```
 PAY 2.4.0 — HOLD (33/100)
 Hold: 3 blockers, 2 unanswered questions and 2 unowned issues stand between this version and a clean ship.
@@ -96,7 +98,7 @@ Every threshold lives in one file, [`src/core/config.js`](src/core/config.js), a
 
 ```bash
 npm install
-npm test              # 50 tests: rules, normalisation, renderers, manifest contract, end-to-end with a fake Jira
+npm test              # 52 tests: rules, normalisation, renderers, manifest contract, end-to-end with a fake Jira
 npm run simulate      # print the demo briefs for two versions
 npm run typecheck     # type-check the UI Kit frontend against @forge/react's real types
 npm run lint:manifest # validate manifest.yml with Atlassian's own validator (the forge deploy check, minus login)
@@ -126,7 +128,7 @@ src/resolvers/index.js       bootstrap / refresh / postBrief (the two UI surface
 src/actions/index.js         the four agent tools
 src/frontend/index.jsx       UI Kit: project page + issue panel
 fixtures/demo.mjs            a realistic two-version dataset
-test/                        50 tests, including an end-to-end run against a fake Jira
+test/                        52 tests, including an end-to-end run against a fake Jira
 tools/                       simulate.mjs, architecture.py
 docs/                        setup, architecture, demo script, submission copy, sample output
 ```

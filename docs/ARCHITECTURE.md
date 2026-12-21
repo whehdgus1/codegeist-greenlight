@@ -22,7 +22,7 @@ Jira Cloud ──REST v3 (asUser)──▶ src/jira/client.js ──▶ src/core
 
 Three properties are deliberate:
 
-1. **The core is pure.** `src/core/*` imports nothing from Forge and does no I/O. That is why 41 of the 50 tests can run anywhere with no account, and why the thresholds are testable rather than aspirational.
+1. **The core is pure.** `src/core/*` imports nothing from Forge and does no I/O. That is why 43 of the 52 tests can run anywhere with no account, and why the thresholds are testable rather than aspirational.
 2. **One snapshot per request.** `src/jira/snapshot.js` resolves a project + version into `{project, version, versions, issues, brief}`. Every consumer renders from that, so the page and the chat answer cannot drift.
 3. **The UI holds no rules.** `src/frontend/index.jsx` renders what the resolver returns and calls `postBrief` when a person presses a button. There is no client-side scoring to get out of step with the server.
 
